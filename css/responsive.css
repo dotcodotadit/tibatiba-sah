@@ -1,122 +1,71 @@
-/* ── DESKTOP LARGE (≥ 1440px) ──────────────────────── */
-@media (min-width: 1440px) {
-  .section-wrap, .hero-inner { max-width: 1360px; }
+/* Responsif bertahap: HP, tablet, PC.
+   Layout berubah bentuk di tiap rentang, bukan sekadar mengecil. */
+
+/* Tablet landscape & laptop kecil: hero tetap dua kolom tapi lebih ramping,
+   katalog 3 kolom agar kartu tidak sempit. */
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero h1{font-size:clamp(2.4rem,5vw,3.6rem)}
+  .langkah ol{gap:1.2rem}
 }
 
-/* ── TABLET LANDSCAPE (≤ 1024px) ───────────────────── */
-@media (max-width: 1024px) {
-  .section-wrap { padding: 0 32px; }
-  section { padding: 88px 0; }
-
-  /* Hero centered mulai tablet */
-  .hero-inner { text-align: center; padding: 130px 32px 90px; }
-  .hero-title { margin-left: auto; margin-right: auto; }
-  .hero-desc { margin-left: auto; margin-right: auto; }
-  .hero-cta { justify-content: center; }
-  .hero-stats { margin-left: auto; margin-right: auto; }
-
-  .hero-title-brand { font-size: clamp(56px, 9vw, 104px); }
-  .section-title { font-size: clamp(34px, 4.6vw, 43px); }
-
-  .keunggulan-grid { grid-template-columns: repeat(2, 1fr); }
-  .fitur-grid { grid-template-columns: repeat(2, 1fr); }
-  .tema-grid { grid-template-columns: repeat(2, 1fr); }
+/* Tablet portrait: hero bertumpuk dengan amplop terpusat selebar wajar,
+   katalog 3 kolom, langkah & testimoni & fitur 2 kolom,
+   harga tetap berdampingan agar perbandingan paket langsung terlihat. */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-teks{max-width:640px}
+  .amplop{max-width:520px;width:100%}
+  .langkah ol{grid-template-columns:1fr 1fr}
+  .testi-grid,.fitur-list{grid-template-columns:1fr 1fr}
+  .kepala nav{display:none}
+  .kepala nav + .tombol{margin-left:auto}
 }
 
-/* ── PERANGKAT SENTUH (tablet & HP, tanpa hover) ──── */
-/* Live Preview hanya untuk desktop; di sentuh gunakan "Live Demo" */
-@media (hover: none) {
-  .tema-preview { display: none; }
-  .tema-card:hover .tema-card-media img { transform: none; }
+/* Tablet kecil / HP besar landscape: katalog 2 kolom,
+   harga bertumpuk jadi kartu (Premium tetap ditandai stempel). */
+@media (max-width:700px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .buku-tamu{grid-template-columns:1fr}
+  .paket-utama{border-left:0;border-top:2px dashed #b9c9b9}
+  .testi-grid{grid-template-columns:1fr}
 }
 
-/* ── TABLET PORTRAIT / MOBILE LARGE (≤ 768px) ──────── */
-@media (max-width: 768px) {
-  .nav { padding: 13px 20px; }
-  .nav.scrolled { padding: 10px 20px; }
-  .nav-brand img { height: 32px; }
-
-  .nav-toggle { display: block; }
-  .nav-cta { display: none; }
-  .nav-links {
-    position: absolute; top: 100%; left: 0; right: 0; flex-direction: column;
-    align-items: stretch; gap: 0; padding: 0 20px;
-    background: var(--color-soft-off-white);
-    border-bottom: 1px solid var(--color-zinc-200);
-    max-height: 0; overflow: hidden; transition: max-height .4s var(--ease-soft), padding .4s;
-  }
-  .nav.open .nav-links { max-height: 380px; padding: 8px 20px 20px; }
-  .nav-links > a { padding: 15px 0; border-bottom: 1px solid var(--color-zinc-200); }
-  .nav-links > a:not(.nav-links-cta)::after { display: none; }
-  .nav-links-cta {
-    display: block; text-align: center; margin-top: 12px;
-    padding: 14px !important; border-radius: var(--radius-buttons);
-    color: var(--color-soft-off-white) !important;
-    background: var(--color-electric-blue); border-bottom: none !important;
-    font-weight: var(--font-weight-semibold);
-  }
-
-  #hero { padding: 0; }
-  .hero-inner { padding: 120px var(--spacing-24) 80px; }
-  .hero-title-brand { font-size: clamp(44px, 12.5vw, 82px); }
-  .hero-desc { font-size: var(--text-body-sm); }
-  .hero-cta { margin-bottom: var(--spacing-16); }
-  .hero-stats { grid-template-columns: repeat(2, 1fr); max-width: 460px; gap: var(--spacing-12); }
-  .hero-scroll { display: none; }
-  .showcase-item { width: 120px; }
-
-  .section-wrap { padding: 0 22px; }
-  section { padding: 72px 0; }
-  .section-head { margin-bottom: 40px; }
-
-  .keunggulan-grid { gap: 14px; }
-  .fitur-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
-  .fitur-card { padding: 24px 18px; }
-  .fitur-card h3 { font-size: 16px; }
-  .fitur-icon { width: 46px; height: 46px; font-size: 20px; margin-bottom: 14px; }
-
-  .tema-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    justify-content: flex-start;
-    padding-bottom: 8px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-electric-blue) transparent;
-    position: relative;
-  }
-  .tema-tabs::-webkit-scrollbar { height: 3px; }
-  .tema-tabs::-webkit-scrollbar-thumb { background: var(--color-electric-blue); border-radius: 3px; }
-  .tab-btn { flex-shrink: 0; padding: 12px 20px; min-height: 44px; }
-  .tema-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
-  .tema-name { font-size: 15px; }
-  .tema-actions { flex-direction: column; }
-  .tema-actions a { padding: 12px 16px; min-height: 44px; }
-  .footer-social a { width: 50px; height: 50px; }
-
-  .testi-grid { grid-template-columns: 1fr; }
-  .testi-card { padding: 28px; }
-  .testi-quote { font-size: 18px; }
-
-  .pricing-grid { grid-template-columns: 1fr; gap: 28px; }
-  .faq-grid { grid-template-columns: 1fr; }
+/* HP: satu kolom, katalog tetap 2 kolom ringkas, filter bisa digeser,
+   CTA hero memenuhi lebar agar mudah dijangkau jempol. */
+@media (max-width:560px){
+  .langkah ol,.fitur-list{grid-template-columns:1fr}
+  .hero{padding-top:2.6rem}
+  .hero h1{font-size:clamp(2.15rem,11vw,2.9rem)}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .tombol{width:100%}
+  .amplop{padding:2rem 1rem 1.2rem}
+  .hp{width:min(300px,100%)}
+  .filter{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filter::-webkit-scrollbar{display:none}
+  .kartu-aksi{flex-direction:column}
+  .kartu-isi{padding:.8rem}
+  .kartu h3{font-size:.98rem;overflow-wrap:anywhere}
+  .kepala{gap:.8rem}
+  .stempel-besar{width:132px;height:132px}
+  .tombol-besar{width:100%;max-width:420px}
 }
 
-/* ── HP KECIL (≤ 480px) ────────────────────────────── */
-@media (max-width: 480px) {
-  .section-wrap { padding: 0 16px; }
-  .preview-modal { padding: 0; }
-  .preview-dialog { max-width: 100%; max-height: 100vh; height: 100vh; border-radius: 0; }
-  .preview-frame-wrap { flex: 1; aspect-ratio: auto; }
-  .hero-inner { padding: 110px var(--spacing-16) 70px; }
-  .hero-cta { flex-direction: column; }
-  .hero-cta .btn { width: 100%; }
-  .hero-stats { grid-template-columns: repeat(2, 1fr); max-width: 340px; }
-  .keunggulan-grid { grid-template-columns: 1fr; }
-  .fitur-grid { grid-template-columns: 1fr; }
-  .tema-grid { grid-template-columns: 1fr; }
-  .tema-actions { flex-direction: row; }
-  .wa-float { width: 50px; height: 50px; right: 12px; bottom: 12px; }
-  .wa-float svg { width: 26px; height: 26px; }
-  .to-top { right: 18px; bottom: 76px; width: 48px; height: 48px; font-size: 20px; }
+/* HP sangat kecil (320px): logo dan tombol Pesan tidak berebut ruang,
+   stempel mengecil agar tidak menutupi HP contoh. */
+@media (max-width:360px){
+  .merek img{width:142px}
+  .tombol-kecil{padding:.45rem .9rem}
+  .hero .stempel{top:.6rem;right:.6rem}
+  .chip{padding:.4rem .8rem}
+  .und-nama{font-size:1.9rem}
+}
+
+/* Landscape HP pendek: hero tidak memakan layar secara canggung. */
+@media (max-height:500px) and (orientation:landscape){
+  .hero{padding-top:2rem;padding-bottom:2.4rem}
+  .hero h1{font-size:clamp(1.9rem,6vh,2.6rem)}
+  .sub{margin:.8rem 0 1.2rem}
+  .hp-layar{height:300px;min-height:260px}
+  .amplop{padding-top:1.6rem}
 }
