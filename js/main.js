@@ -11,7 +11,7 @@ function rupiah(n){return "Rp"+Math.round(n/1000)+" ribu"}
 function kartu(t,unggulan){
   var d=document.createElement("article");d.className="kartu";
   var pesan="Halo Tiba-Tiba Sah, saya ingin pesan undangan tema "+t.name+" ("+rupiah(t.price)+").";
-  d.innerHTML='<img loading="lazy" alt="Preview tema '+t.name+'" src="'+TT_CONFIG.imgBase+t.img+'.jpg">'
+  d.innerHTML='<img loading="lazy" alt="Preview tema '+t.name+'" src="'+TT_CONFIG.imgLocal+t.img+'.webp" onerror="this.onerror=null;this.src=\''+TT_CONFIG.imgBase+t.img+'.jpg\'">'
     +'<div class="kartu-isi">'+(unggulan?'<span class="badge">Unggulan</span>':"")
     +"<h3>"+t.name+"</h3><p class=\"harga-tema\">"+rupiah(t.price)+(t.premium?" · Premium":" · Basic")+"</p>"
     +'<div class="kartu-aksi"><a href="'+TT_CONFIG.demoBase+t.demo+'" target="_blank" rel="noopener">Live Demo</a>'

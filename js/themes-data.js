@@ -1,6 +1,6 @@
 /* ============================================================
    Tiba-Tiba Sah — Data Tema (77 tema)
-   Sumber gambar : https://sgp1.vultrobjects.com/production-invee/templates/<img>.jpg
+   Preview       : assets/images/tema/<img>.webp (self-hosted; CDN lama hanya fallback)
    Live demo     : https://demo.invee.net/?template=<demo>
    Catatan: untuk tema parallax, <img> sengaja beda dari <demo>
             (sesuai index.html lama) — keduanya dipertahankan persis.

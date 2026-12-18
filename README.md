@@ -34,3 +34,8 @@ tempel token dari dashboard sebelum deploy. CTA WhatsApp membawa
 ## Konfigurasi
 Nomor WhatsApp dan Instagram hanya di `js/config.js` dan tautan footer.
 Harga Basic Rp80.000 / Premium Rp120.000 ada di index.html dan data tema.
+
+## Preview tema
+Gambar preview 77 tema self-hosted di `assets/images/tema/` (WebP 640px,
+total ±1,6 MB); CDN lama hanya fallback `onerror`. CDN lama berstatus
+archive sehingga lambat/timeout di HP (19 Des 2026).

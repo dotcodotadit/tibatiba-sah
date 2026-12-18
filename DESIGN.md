@@ -345,3 +345,13 @@ pemilik memberi fakta:
 4. Jam layanan admin dan skema pembayaran (lunas di muka atau DP).
 5. Token Cloudflare Web Analytics bila mau dipasang (tempatnya disiapkan di
    komentar head `index.html`; penanda `ref:` CTA sudah jalan).
+
+## Aset Preview Tema — Self-Hosted
+
+Preview 77 tema kini self-hosted di `assets/images/tema/<img>.webp`
+(WebP lebar maks 640px, kualitas 75, total ±1,6 MB) dan dimuat dari sana
+lebih dulu, dengan `onerror` fallback ke CDN lama
+`sgp1.vultrobjects.com`. Alasan: CDN lama berstatus storage class
+VULTR_ARCHIVE sehingga lambat/timeout di browser HP dan katalog tampil
+kosong (terverifikasi 19 Des 2026). Tema baru: tambahkan file WebP-nya
+ke folder itu, jangan andalkan CDN eksternal untuk gambar katalog.
