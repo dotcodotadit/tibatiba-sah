@@ -1,2 +1,71 @@
-@media(max-width:900px){.hero{grid-template-columns:1fr}.langkah ol{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.testi-grid,.fitur-list{grid-template-columns:1fr}.buku-tamu{grid-template-columns:1fr}.paket-utama{border-left:0;border-top:2px dashed #b9c9b9}.kepala nav{display:none}.kepala nav + .tombol{margin-left:auto}}
-@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:.8rem}.langkah ol{grid-template-columns:1fr}.hero{padding-top:3rem}.kartu-aksi{flex-direction:column}.kepala{gap:1rem}.merek img{width:168px}}
+/* Responsif bertahap: HP, tablet, PC.
+   Layout berubah bentuk di tiap rentang, bukan sekadar mengecil. */
+
+/* Tablet landscape & laptop kecil: hero tetap dua kolom tapi lebih ramping,
+   katalog 3 kolom agar kartu tidak sempit. */
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero h1{font-size:clamp(2.4rem,5vw,3.6rem)}
+  .langkah ol{gap:1.2rem}
+}
+
+/* Tablet portrait: hero bertumpuk dengan amplop terpusat selebar wajar,
+   katalog 3 kolom, langkah & testimoni & fitur 2 kolom,
+   harga tetap berdampingan agar perbandingan paket langsung terlihat. */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-teks{max-width:640px}
+  .amplop{max-width:520px;width:100%}
+  .langkah ol{grid-template-columns:1fr 1fr}
+  .testi-grid,.fitur-list{grid-template-columns:1fr 1fr}
+  .kepala nav{display:none}
+  .kepala nav + .tombol{margin-left:auto}
+}
+
+/* Tablet kecil / HP besar landscape: katalog 2 kolom,
+   harga bertumpuk jadi kartu (Premium tetap ditandai stempel). */
+@media (max-width:700px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .buku-tamu{grid-template-columns:1fr}
+  .paket-utama{border-left:0;border-top:2px dashed #b9c9b9}
+  .testi-grid{grid-template-columns:1fr}
+}
+
+/* HP: satu kolom, katalog tetap 2 kolom ringkas, filter bisa digeser,
+   CTA hero memenuhi lebar agar mudah dijangkau jempol. */
+@media (max-width:560px){
+  .langkah ol,.fitur-list{grid-template-columns:1fr}
+  .hero{padding-top:2.6rem}
+  .hero h1{font-size:clamp(2.15rem,11vw,2.9rem)}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .tombol{width:100%}
+  .amplop{padding:2rem 1rem 1.2rem}
+  .hp{width:min(300px,100%)}
+  .filter{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filter::-webkit-scrollbar{display:none}
+  .kartu-aksi{flex-direction:column}
+  .kartu-isi{padding:.8rem}
+  .kartu h3{font-size:.98rem;overflow-wrap:anywhere}
+  .kepala{gap:.8rem}
+  .stempel-besar{width:132px;height:132px}
+  .tombol-besar{width:100%;max-width:420px}
+}
+
+/* HP sangat kecil (320px): logo dan tombol Pesan tidak berebut ruang,
+   stempel mengecil agar tidak menutupi HP contoh. */
+@media (max-width:360px){
+  .merek img{width:142px}
+  .tombol-kecil{padding:.45rem .9rem}
+  .hero .stempel{top:.6rem;right:.6rem}
+  .chip{padding:.4rem .8rem}
+  .und-nama{font-size:1.9rem}
+}
+
+/* Landscape HP pendek: hero tidak memakan layar secara canggung. */
+@media (max-height:500px) and (orientation:landscape){
+  .hero{padding-top:2rem;padding-bottom:2.4rem}
+  .hero h1{font-size:clamp(1.9rem,6vh,2.6rem)}
+  .sub{margin:.8rem 0 1.2rem}
+  .hp-layar{height:300px;min-height:260px}
+  .amplop{padding-top:1.6rem}
+}
