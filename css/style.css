@@ -104,7 +104,12 @@ h2{font-family:var(--display);font-size:clamp(1.9rem,4vw,2.6rem);font-weight:600
 .kartu-aksi{display:flex;gap:.6rem;margin-top:auto}
 .kartu-aksi a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;text-decoration:none;font-weight:700;padding:.6rem .4rem;border-radius:999px;border:2px solid var(--janur-tua)}
 .kartu-aksi .pesan{background:var(--janur);border-color:var(--janur);color:var(--janur-tua)}
-.filter{display:flex;gap:.5rem;flex-wrap:wrap;margin:2.6rem 0 1.4rem}
+.tab-paket{display:flex;gap:.4rem;flex-wrap:wrap;margin:2.6rem 0 0;background:var(--daun);border:2px solid var(--janur-tua);border-radius:999px;padding:.35rem;width:fit-content;max-width:100%}
+.tab-paket button{min-height:44px;flex:1 1 auto;border:0;background:transparent;border-radius:999px;padding:.45rem 1.1rem;font-weight:800;cursor:pointer;font-family:inherit;color:var(--janur-tua);white-space:nowrap}
+.tab-paket button.aktif{background:var(--janur-tua);color:var(--melati)}
+.badge-premium{background:var(--sirih)}
+.badge-basic{background:var(--daun);color:var(--janur-tua);border:1px solid #b9c9b9}
+.filter{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0 1.4rem}
 .filter button{min-height:44px;flex:none;border:2px solid var(--janur-tua);background:transparent;border-radius:999px;padding:.45rem 1.1rem;font-weight:700;cursor:pointer;font-family:inherit}
 .filter button.aktif{background:var(--janur-tua);color:var(--melati)}
 #lihatSemua{margin:2rem auto 0;display:block}

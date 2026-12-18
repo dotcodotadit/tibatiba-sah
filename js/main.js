@@ -12,7 +12,7 @@ if(buka)buka.addEventListener("click",function(){
 var CONTOH={
   floral:{img:"floral-7",sampul:"sampul-floral",galeri:["floral-8","floral-9","floral-6","floral-5"]},
   minimalist:{img:"minimalist-6",sampul:"sampul-minimalist",galeri:["minimalist-7","minimalist-8","minimalist-5","minimalist-4"]},
-  islamic:{img:"islamic-1",sampul:"sampul-islamic",galeri:["islamic-2","elegant-2","elegant-1","islamic-1"]},
+  islamic:{img:"islamic-2",sampul:"sampul-islamic",galeri:["islamic-1","elegant-2","elegant-1","luxury-1"]},
   traditional:{img:"jawa",sampul:"sampul-jawa",galeri:["bali","sunda","jawa-barat","sumatera-barat"]}
 };
 function temaDariImg(img){for(var i=0;i<TT_THEMES.length;i++)if(TT_THEMES[i].img===img)return TT_THEMES[i];return null}
@@ -35,7 +35,7 @@ function pasangContoh(kunci){
   fotoSampul.alt="Sampul contoh undangan tema "+t.name;
   galeri.innerHTML=c.galeri.map(function(g){
     var gt=temaDariImg(g);
-    return '<img loading="lazy" alt="Galeri contoh tema '+(gt?gt.name:g)+'" src="'+TT_CONFIG.imgLocal+g+'.webp" onerror="this.onerror=null;this.src=\''+TT_CONFIG.imgBase+g+'.jpg\'">';
+    return '<img loading="lazy" alt="Galeri contoh tema '+(gt?gt.name:g)+'" src="'+TT_CONFIG.imgLocal+g+'.webp" onerror="this.onerror=function(){this.onerror=null;this.src=\'assets/images/tema/placeholder.webp\'};this.src=\''+TT_CONFIG.imgBase+g+'.jpg\'">';
   }).join("");
   document.getElementById("temaContohNama").textContent="Tema "+t.name+" · "+rupiahContoh(t.price)+(t.premium?" · Premium":" · Basic");
   var pesan=document.getElementById("temaContohPesan");
@@ -75,8 +75,8 @@ function rupiah(n){return "Rp"+Math.round(n/1000)+" ribu"}
 function kartu(t,unggulan){
   var d=document.createElement("article");d.className="kartu";
   var pesan="Halo Tiba-Tiba Sah, saya ingin pesan undangan tema "+t.name+" ("+rupiah(t.price)+").";
-  d.innerHTML='<img loading="lazy" alt="Preview tema '+t.name+'" src="'+TT_CONFIG.imgLocal+t.img+'.webp" onerror="this.onerror=null;this.src=\''+TT_CONFIG.imgBase+t.img+'.jpg\'">'
-    +'<div class="kartu-isi">'+(unggulan?'<span class="badge">Unggulan</span>':"")
+  d.innerHTML='<img loading="lazy" alt="Preview tema '+t.name+'" src="'+TT_CONFIG.imgLocal+t.img+'.webp" onerror="this.onerror=function(){this.onerror=null;this.src=\'assets/images/tema/placeholder.webp\'};this.src=\''+TT_CONFIG.imgBase+t.img+'.jpg\'">'
+    +'<div class="kartu-isi"><span class="badge'+(t.premium?" badge-premium":" badge-basic")+'">'+(unggulan?"Unggulan · ":"")+(t.premium?"Premium":"Basic")+"</span>"
     +"<h3>"+t.name+"</h3><p class=\"harga-tema\">"+rupiah(t.price)+(t.premium?" · Premium":" · Basic")+"</p>"
     +'<div class="kartu-aksi"><a href="'+TT_CONFIG.demoBase+t.demo+'" target="_blank" rel="noopener">Live Demo</a>'
     +'<a class="pesan" target="_blank" rel="noopener" href="'+waLink(pesan,"tema-"+t.demo)+'">Pesan tema ini</a></div></div>';
@@ -91,10 +91,10 @@ TT_THEMES.filter(function(t){return t.premium}).forEach(function(t){
 TT_THEMES.forEach(function(t){if(unggulan.length<8&&unggulan.indexOf(t)<0)unggulan.push(t)});
 var gu=document.getElementById("gridUnggulan");
 unggulan.forEach(function(t){gu.appendChild(kartu(t,true))});
-var grid=document.getElementById("gridTema"),filter=document.getElementById("filterTema"),tampilSemua=false,kategori="semua";
+var grid=document.getElementById("gridTema"),filter=document.getElementById("filterTema"),tampilSemua=false,kategori="semua",paket="semua";
 function render(){
   grid.innerHTML="";
-  var daftar=TT_THEMES.filter(function(t){return kategori==="semua"||t.cat===kategori});
+  var daftar=TT_THEMES.filter(function(t){return (kategori==="semua"||t.cat===kategori)&&(paket==="semua"||(paket==="premium")===t.premium)});
   var batas=tampilSemua?daftar.length:Math.min(12,daftar.length);
   for(var i=0;i<batas;i++)grid.appendChild(kartu(daftar[i],false));
   var tombol=document.getElementById("lihatSemua");
@@ -107,6 +107,18 @@ function render(){
   b.addEventListener("click",function(){kategori=c.key;tampilSemua=false;
     filter.querySelectorAll("button").forEach(function(x){x.classList.remove("aktif")});b.classList.add("aktif");render()});
   filter.appendChild(b);
+});
+var tabPaket=document.getElementById("tabPaket");
+[{key:"semua",label:"Semua · "+TT_THEMES.length+" tema"},
+ {key:"basic",label:"Basic Rp80 ribu · "+TT_THEMES.filter(function(t){return !t.premium}).length+" tema"},
+ {key:"premium",label:"Premium Rp120 ribu · "+TT_THEMES.filter(function(t){return t.premium}).length+" tema"}]
+.forEach(function(c,i){
+  var b=document.createElement("button");b.type="button";b.textContent=c.label;b.setAttribute("aria-pressed",i===0?"true":"false");
+  if(i===0)b.classList.add("aktif");
+  b.addEventListener("click",function(){paket=c.key;tampilSemua=false;
+    tabPaket.querySelectorAll("button").forEach(function(x){x.classList.remove("aktif");x.setAttribute("aria-pressed","false")});
+    b.classList.add("aktif");b.setAttribute("aria-pressed","true");render()});
+  tabPaket.appendChild(b);
 });
 document.getElementById("lihatSemua").addEventListener("click",function(){tampilSemua=!tampilSemua;render()});
 render();

@@ -4,16 +4,16 @@ Landing page jasa undangan digital pernikahan/lamaran. Live: https://tibatiba-sa
 
 ## Teknologi
 Vanilla HTML/CSS/JS, tanpa framework dan tanpa build tool. Font Google Fonts
-(Fraunces + Plus Jakarta Sans). Katalog 77 tema data-driven dari `js/themes-data.js`,
-preview dari CDN Invee, demo ke demo.invee.net.
+(Fraunces + Plus Jakarta Sans). Katalog 112 tema (23 Basic, 89 Premium) data-driven dari `js/themes-data.js`,
+preview self-hosted, demo ke demo.invee.net.
 
 ## Struktur
 - `index.html` — satu halaman: hero amplop + HP interaktif, cara pesan, katalog
-  terkurasi + filter, fitur, testimoni, harga, FAQ, penutup.
+  terkurasi + tab Basic/Premium + filter kategori, fitur, testimoni, harga, FAQ, penutup.
 - `css/tokens.css` token warna/font, `css/style.css` gaya utama,
   `css/responsive.css` breakpoint.
 - `js/config.js` — satu-satunya tempat nomor WhatsApp dan URL dasar.
-- `js/themes-data.js` — data 77 tema. `js/main.js` — render katalog, filter,
+- `js/themes-data.js` — data 112 tema dari akun Invee pemilik. `js/main.js` — render katalog, tab paket, filter,
   chip tema HP hero, CTA WhatsApp dengan parameter ref per section/tema.
 - `assets/` — logo, ikon, gambar testimoni dan OG.
 
@@ -36,6 +36,8 @@ Nomor WhatsApp dan Instagram hanya di `js/config.js` dan tautan footer.
 Harga Basic Rp80.000 / Premium Rp120.000 ada di index.html dan data tema.
 
 ## Preview tema
-Gambar preview 77 tema self-hosted di `assets/images/tema/` (WebP 640px,
-total ±1,6 MB); CDN lama hanya fallback `onerror`. CDN lama berstatus
-archive sehingga lambat/timeout di HP (19 Des 2026).
+Gambar preview tema self-hosted di `assets/images/tema/` (WebP 640px);
+CDN lama hanya fallback `onerror`, lalu placeholder bermerek untuk tema
+yang file CDN-nya belum ada. CDN lama berstatus archive sehingga
+lambat/timeout di HP (19 Des 2026). Link undangan aktif 1 tahun sejak
+diterbitkan dan bisa diperpanjang.

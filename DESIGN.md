@@ -126,7 +126,7 @@ components:
 ## Overview
 
 **tiba-tiba sah.** — tagline resmi **"undangan digital custom"**, berjalan
-**sejak 2024**. Jasa undangan digital pernikahan dan lamaran: 77+ tema,
+**sejak 2024**. Jasa undangan digital pernikahan dan lamaran: 112 tema (23 Basic, 89 Premium),
 tamu tanpa batas, jadi 1×24 jam setelah data lengkap, Basic Rp80 ribu,
 Premium Rp120 ribu. Satu halaman, satu tujuan: **chat WhatsApp yang serius**.
 
@@ -203,13 +203,19 @@ nyata (dipotong dari area foto kolase preview agar nama pasangan lain tidak
 ikut tampil, file `assets/images/tema/sampul-*.webp`), tombol Buka Undangan,
 lalu scroll di dalam HP menampilkan pembuka, hitung mundur hidup, akad &
 resepsi, galeri, amplop digital, buku tamu/RSVP contoh, dan penutup. Chip
-tema (Floral 7, Minimalist 6, Islamic 1, Jawa) mengganti sampul, aksen warna
+tema (Floral 7, Minimalist 6, Islamic 2, Jawa) mengganti sampul, aksen warna
 undangan contoh, galeri, serta nama tema + harga + tautan pesan di bawah HP
 tanpa keluar halaman. Demo dibangun HTML/CSS/JS di halaman, bukan iframe
 eksternal; amplop dan RSVP contoh interaktif di tempat tanpa mengirim data.
 Katalog menampilkan 8 tema
-unggulan dulu, lalu grid sisanya dengan filter kategori dan tombol lihat
-semua; data tema hanya dari `js/themes-data.js`.
+unggulan dulu, lalu grid sisanya dengan tab pemisah paket (Semua 112 /
+Basic Rp80 ribu 23 / Premium Rp120 ribu 89) yang bekerja bersama filter
+kategori Bahasa Indonesia (Floral, Minimalis, Adat & Daerah, Islami &
+Elegan, Parallax & Game, Lamaran & Pernikahan, Acara Keluarga) dan tombol
+lihat semua; data tema hanya dari `js/themes-data.js`, bersumber dari akun
+Invee pemilik (tema Free 1 kredit = Basic, Premium 2 kredit = Premium;
+Wedding Game 5 kredit sementara tetap Premium, harga perlu ditinjau).
+Link undangan aktif 1 tahun sejak diterbitkan, bisa diperpanjang.
 
 ## Elevation & Depth
 
@@ -248,7 +254,11 @@ paket Premium dipisah garis putus-putus.
   layout shift), nama, harga paket, badge merah sirih "Unggulan" bila
   unggulan, dua aksi: Live Demo (garis) dan Pesan tema ini (kuning),
   masing-masing minimal 44px; di HP aksi bertumpuk.
-- **Filter kategori** — pill seperti chip; di HP satu baris bisa digeser
+- **Tab paket + filter kategori** — segmented control daun pisang
+  bergaris hijau tua (Semua/Basic/Premium beserta jumlah tema) di atas
+  pill filter kategori; keduanya bekerja bersama. Badge kartu selalu
+  menyebut paketnya (Basic daun pisang, Premium merah sirih, Unggulan
+  digabung di badge yang sama). Di HP filter satu baris bisa digeser
   menyamping tanpa scrollbar terlihat.
 - **Tabel harga buku tamu** — Basic Rp80 ribu vs Premium Rp120 ribu
   berdampingan, Premium ditandai stempel kecil SAH; di ≤700px bertumpuk
@@ -344,7 +354,8 @@ stok dan ilustrasi AI: tampilkan produk dan bukti aslinya.
 Jangan diisi karangan; FAQ dan halaman mengarah ke admin WhatsApp sampai
 pemilik memberi fakta:
 
-1. Masa aktif undangan per paket dan biaya perpanjangan.
+1. Biaya perpanjangan masa aktif (masa aktifnya sendiri sudah final:
+   1 tahun sejak diterbitkan, Basic maupun Premium).
 2. Batas revisi (berapa kali, sampai kapan) dan apakah custom di luar tema
    dilayani beserta biayanya.
 3. 8 tema paling laris menurut penjualan (sekarang unggulan dipilih dari
@@ -355,9 +366,11 @@ pemilik memberi fakta:
 
 ## Aset Preview Tema — Self-Hosted
 
-Preview 77 tema kini self-hosted di `assets/images/tema/<img>.webp`
-(WebP lebar maks 640px, kualitas 75, total ±1,6 MB) dan dimuat dari sana
-lebih dulu, dengan `onerror` fallback ke CDN lama
+Preview tema kini self-hosted di `assets/images/tema/<img>.webp`
+(WebP lebar maks 640px, kualitas 75) dan dimuat dari sana
+lebih dulu, dengan `onerror` fallback ke CDN lama lalu placeholder
+bermerek `placeholder.webp` untuk 18 tema yang file CDN-nya belum ada
+(2D Motion Adat, Elegant 3, Islamic 3, dan varian 2 beberapa acara)
 `sgp1.vultrobjects.com`. Alasan: CDN lama berstatus storage class
 VULTR_ARCHIVE sehingga lambat/timeout di browser HP dan katalog tampil
 kosong (terverifikasi 19 Des 2026). Tema baru: tambahkan file WebP-nya
