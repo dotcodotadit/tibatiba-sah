@@ -49,28 +49,85 @@
     <div class="hp" role="region" aria-label="Contoh undangan yang bisa dicoba">
       <div class="hp-layar" id="hpLayar" tabindex="0">
         <div class="undangan" data-tema="floral" id="undangan">
-          <p class="und-kecil">Undangan Pernikahan</p>
-          <p class="und-nama">Raka &amp; Sinta</p>
-          <p class="und-kecil" id="undTema">Tema Floral</p>
-          <button class="und-buka" id="undBuka" type="button">Buka Undangan</button>
+          <div class="und-sampul">
+            <img class="und-sampul-foto" id="undSampulFoto" src="assets/images/tema/sampul-floral.webp" alt="Sampul contoh undangan tema Floral 7">
+            <div class="und-sampul-isi">
+              <p class="und-kecil und-kecil-terang">Undangan Pernikahan</p>
+              <p class="und-nama">Raka &amp; Sinta</p>
+              <p class="und-sampul-tanggal">Sabtu, 13 Februari 2027</p>
+              <p class="und-tamu">Kepada Yth.<br>Bapak/Ibu/Saudara/i<br><b>di tempat</b></p>
+              <button class="und-buka" id="undBuka" type="button">Buka Undangan</button>
+            </div>
+          </div>
           <div class="und-isi" id="undIsi" hidden>
-            <p>Dengan memohon rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di hari bahagia kami.</p>
-            <p class="und-tanggal">Sabtu, 14 Februari 2026</p>
-            <p>Akad 08.00 WIB · Resepsi 11.00 WIB<br>Gedung Serbaguna, Bandung</p>
-            <div class="und-hitung"><span><b>42</b>hari</span><span><b>07</b>jam</span><span><b>15</b>menit</span></div>
-            <p>Konfirmasi kehadiran lewat RSVP di undangan ini, tamu tanpa batas.</p>
+            <section class="und-bagian">
+              <p class="und-salam">Assalamu’alaikum warahmatullahi wabarakatuh</p>
+              <p>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberi doa restu pada pernikahan kami.</p>
+              <p class="und-mempelai"><b>Raka Pratama</b><span>Putra tercinta keluarga besar Pratama</span></p>
+              <p class="und-dan">&amp;</p>
+              <p class="und-mempelai"><b>Sinta Dewi</b><span>Putri tercinta keluarga besar Dewi</span></p>
+            </section>
+            <section class="und-bagian und-bagian-gelap">
+              <h3>Hitung mundur</h3>
+              <p>Menuju hari bahagia kami</p>
+              <div class="und-hitung" role="timer" aria-label="Hitung mundur menuju 13 Februari 2027">
+                <span><b id="hitungHari">–</b>hari</span><span><b id="hitungJam">–</b>jam</span><span><b id="hitungMenit">–</b>menit</span><span><b id="hitungDetik">–</b>detik</span>
+              </div>
+            </section>
+            <section class="und-bagian">
+              <h3>Akad Nikah</h3>
+              <p class="und-tanggal">Sabtu, 13 Februari 2027</p>
+              <p>Pukul 08.00 – 10.00 WIB<br>Gedung Serbaguna, Bandung</p>
+              <h3 class="und-judul-kedua">Resepsi</h3>
+              <p class="und-tanggal">Sabtu, 13 Februari 2027</p>
+              <p>Pukul 11.00 – 13.00 WIB<br>Gedung Serbaguna, Bandung</p>
+              <a class="und-tombol" href="https://www.google.com/maps/search/?api=1&amp;query=Gedung+Serbaguna+Bandung" target="_blank" rel="noopener">Lihat Lokasi</a>
+            </section>
+            <section class="und-bagian">
+              <h3>Galeri kami</h3>
+              <div class="und-galeri" id="undGaleri"></div>
+            </section>
+            <section class="und-bagian und-bagian-gelap">
+              <h3>Amplop digital</h3>
+              <p>Doa restu Anda adalah hadiah terindah. Bila berkenan memberi tanda kasih, kami sediakan amplop digital berikut.</p>
+              <div class="und-amplop">
+                <p>BCA</p><p class="und-rekening">•••• 2026</p><p>a.n. Raka Pratama</p>
+                <button class="und-tombol und-tombol-terang" id="undSalin" type="button">Salin nomor</button>
+                <p class="und-status" id="undSalinStatus" role="status"></p>
+              </div>
+            </section>
+            <section class="und-bagian">
+              <h3>Buku tamu &amp; RSVP</h3>
+              <form class="und-rsvp" id="undRsvp">
+                <label>Nama Anda<input name="nama" type="text" autocomplete="name" placeholder="Tulis nama Anda" required></label>
+                <fieldset><legend>Konfirmasi kehadiran</legend>
+                  <label class="und-pilihan"><input type="radio" name="hadir" value="Hadir" checked> Hadir</label>
+                  <label class="und-pilihan"><input type="radio" name="hadir" value="Belum bisa hadir"> Belum bisa hadir</label>
+                </fieldset>
+                <label>Ucapan &amp; doa<textarea name="ucapan" rows="3" placeholder="Tulis ucapan untuk Raka &amp; Sinta"></textarea></label>
+                <button class="und-tombol" type="submit">Kirim konfirmasi</button>
+                <p class="und-status" id="undRsvpStatus" role="status"></p>
+              </form>
+            </section>
+            <section class="und-bagian und-penutup">
+              <p>Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+              <p class="und-salam">Wassalamu’alaikum warahmatullahi wabarakatuh</p>
+              <p class="und-kecil">Kami yang berbahagia</p>
+              <p class="und-nama und-nama-penutup">Raka &amp; Sinta</p>
+            </section>
           </div>
         </div>
       </div>
     </div>
     <div class="stempel" aria-hidden="true"><span>TIBA-TIBA<br>SAH</span></div>
     <div class="chip-tema" role="group" aria-label="Ganti tema contoh">
-      <button type="button" class="chip aktif" data-tema="floral" data-nama="Tema Floral">Floral</button>
-      <button type="button" class="chip" data-tema="minimalist" data-nama="Tema Minimalist">Minimalist</button>
-      <button type="button" class="chip" data-tema="islamic" data-nama="Tema Islamic &amp; Elegant">Islami</button>
-      <button type="button" class="chip" data-tema="traditional" data-nama="Tema Traditional &amp; Daerah">Tradisional</button>
+      <button type="button" class="chip aktif" data-tema="floral" aria-pressed="true">Floral</button>
+      <button type="button" class="chip" data-tema="minimalist" aria-pressed="false">Minimalist</button>
+      <button type="button" class="chip" data-tema="islamic" aria-pressed="false">Islami</button>
+      <button type="button" class="chip" data-tema="traditional" aria-pressed="false">Tradisional</button>
     </div>
-    <p class="amplop-ket">Ini contoh hidup, bukan gambar. Scroll di dalam HP-nya, ganti temanya.</p>
+    <p class="tema-contoh"><span id="temaContohNama">Tema Floral 7 · Rp120 ribu · Premium</span><a id="temaContohPesan" target="_blank" rel="noopener">Pesan tema ini</a></p>
+    <p class="amplop-ket">Ini contoh hidup, bukan gambar. Buka undangannya, scroll di dalam HP-nya, ganti temanya.</p>
   </div>
 </section>
 <section class="langkah" aria-labelledby="judul-langkah">

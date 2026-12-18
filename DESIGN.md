@@ -198,9 +198,16 @@ harga buku tamu → FAQ → penutup stempel besar → footer. Setiap section
 menjawab satu keraguan calon pengantin atau mengantar ke tombol pesan.
 
 Hero adalah amplop undangan: di dalamnya mockup HP berisi undangan contoh
-hidup yang bisa di-scroll dan diklik (tombol Buka Undangan, countdown), chip
-tema mengganti isi HP tanpa keluar halaman. Demo dibangun HTML/CSS di
-halaman, bukan iframe eksternal dan bukan gambar. Katalog menampilkan 8 tema
+hidup yang terasa seperti undangan asli — sampul foto penuh dari preview tema
+nyata (dipotong dari area foto kolase preview agar nama pasangan lain tidak
+ikut tampil, file `assets/images/tema/sampul-*.webp`), tombol Buka Undangan,
+lalu scroll di dalam HP menampilkan pembuka, hitung mundur hidup, akad &
+resepsi, galeri, amplop digital, buku tamu/RSVP contoh, dan penutup. Chip
+tema (Floral 7, Minimalist 6, Islamic 1, Jawa) mengganti sampul, aksen warna
+undangan contoh, galeri, serta nama tema + harga + tautan pesan di bawah HP
+tanpa keluar halaman. Demo dibangun HTML/CSS/JS di halaman, bukan iframe
+eksternal; amplop dan RSVP contoh interaktif di tempat tanpa mengirim data.
+Katalog menampilkan 8 tema
 unggulan dulu, lalu grid sisanya dengan filter kategori dan tombol lihat
 semua; data tema hanya dari `js/themes-data.js`.
 
