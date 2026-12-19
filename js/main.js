@@ -74,10 +74,11 @@ if(rsvp)rsvp.addEventListener("submit",function(e){
 function rupiah(n){return "Rp"+Math.round(n/1000)+" ribu"}
 function kartu(t,unggulan){
   var d=document.createElement("article");d.className="kartu";
-  var pesan="Halo Tiba-Tiba Sah, saya ingin pesan undangan tema "+t.name+" ("+rupiah(t.price)+").";
+  var paketNama=t.game?"Paket Khusus Wedding Game":(t.premium?"Premium":"Basic");
+  var pesan="Halo Tiba-Tiba Sah, saya ingin pesan undangan tema "+t.name+" ("+paketNama+", "+rupiah(t.price)+").";
   d.innerHTML='<img loading="lazy" alt="Preview tema '+t.name+'" src="'+TT_CONFIG.imgLocal+t.img+'.webp" onerror="this.onerror=function(){this.onerror=null;this.src=\'assets/images/tema/placeholder.webp\'};this.src=\''+TT_CONFIG.imgBase+t.img+'.jpg\'">'
-    +'<div class="kartu-isi"><span class="badge'+(t.premium?" badge-premium":" badge-basic")+'">'+(unggulan?"Unggulan · ":"")+(t.premium?"Premium":"Basic")+"</span>"
-    +"<h3>"+t.name+"</h3><p class=\"harga-tema\">"+rupiah(t.price)+(t.premium?" · Premium":" · Basic")+"</p>"
+    +'<div class="kartu-isi"><span class="badge'+(t.game?" badge-game":(t.premium?" badge-premium":" badge-basic"))+'">'+(unggulan?"Unggulan · ":"")+(t.game?"Paket Khusus":(t.premium?"Premium":"Basic"))+"</span>"
+    +"<h3>"+t.name+"</h3><p class=\"harga-tema\">"+rupiah(t.price)+" · "+paketNama+"</p>"
     +'<div class="kartu-aksi"><a href="'+TT_CONFIG.demoBase+t.demo+'" target="_blank" rel="noopener">Live Demo</a>'
     +'<a class="pesan" target="_blank" rel="noopener" href="'+waLink(pesan,"tema-"+t.demo)+'">Pesan tema ini</a></div></div>';
   return d;
@@ -85,7 +86,7 @@ function kartu(t,unggulan){
 /* Unggulan: 8 tema premium pertama dari kategori beragam.
    Urutan "paling laris" menunggu data penjualan pengguna. */
 var unggulan=[],terpakai={};
-TT_THEMES.filter(function(t){return t.premium}).forEach(function(t){
+TT_THEMES.filter(function(t){return t.premium&&!t.game}).forEach(function(t){
   if(unggulan.length<8&&!terpakai[t.cat]){unggulan.push(t);terpakai[t.cat]=1}
 });
 TT_THEMES.forEach(function(t){if(unggulan.length<8&&unggulan.indexOf(t)<0)unggulan.push(t)});
@@ -94,7 +95,7 @@ unggulan.forEach(function(t){gu.appendChild(kartu(t,true))});
 var grid=document.getElementById("gridTema"),filter=document.getElementById("filterTema"),tampilSemua=false,kategori="semua",paket="semua";
 function render(){
   grid.innerHTML="";
-  var daftar=TT_THEMES.filter(function(t){return (kategori==="semua"||t.cat===kategori)&&(paket==="semua"||(paket==="premium")===t.premium)});
+  var daftar=TT_THEMES.filter(function(t){return (kategori==="semua"||t.cat===kategori)&&(paket==="semua"||(paket==="game"?!!t.game:(paket==="premium"?(t.premium&&!t.game):!t.premium)))});
   var batas=tampilSemua?daftar.length:Math.min(12,daftar.length);
   for(var i=0;i<batas;i++)grid.appendChild(kartu(daftar[i],false));
   var tombol=document.getElementById("lihatSemua");
@@ -111,7 +112,8 @@ function render(){
 var tabPaket=document.getElementById("tabPaket");
 [{key:"semua",label:"Semua · "+TT_THEMES.length+" tema"},
  {key:"basic",label:"Basic Rp80 ribu · "+TT_THEMES.filter(function(t){return !t.premium}).length+" tema"},
- {key:"premium",label:"Premium Rp120 ribu · "+TT_THEMES.filter(function(t){return t.premium}).length+" tema"}]
+ {key:"premium",label:"Premium Rp120 ribu · "+TT_THEMES.filter(function(t){return t.premium&&!t.game}).length+" tema"},
+ {key:"game",label:"Wedding Game Rp250 ribu · "+TT_THEMES.filter(function(t){return t.game}).length+" tema"}]
 .forEach(function(c,i){
   var b=document.createElement("button");b.type="button";b.textContent=c.label;b.setAttribute("aria-pressed",i===0?"true":"false");
   if(i===0)b.classList.add("aktif");

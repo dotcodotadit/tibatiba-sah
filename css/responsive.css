@@ -27,7 +27,7 @@
 @media (max-width:700px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .buku-tamu{grid-template-columns:1fr}
-  .paket-utama{border-left:0;border-top:2px dashed #b9c9b9}
+  .paket-utama,.paket-game{border-left:0;border-top:2px dashed #b9c9b9}
   .testi-grid{grid-template-columns:1fr}
 }
 

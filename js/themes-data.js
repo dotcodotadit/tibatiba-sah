@@ -1,9 +1,9 @@
 /* ============================================================
-   Tiba-Tiba Sah — Data Tema (112 tema: 23 Basic, 89 Premium)
+   Tiba-Tiba Sah — Data Tema (112 tema: 23 Basic, 84 Premium, 5 Wedding Game)
    Sumber: akun Invee pengguna (diekstrak 19 Des 2026).
    Pemetaan harga: tema Free 1 kredit = Basic Rp80 ribu;
    tema Premium 2 kredit = Premium Rp120 ribu
-   (Wedding Game 5 kredit untuk sementara tetap Premium).
+   Wedding Game 5 kredit = paket khusus Rp250 ribu (keputusan pemilik 19 Des 2026).
    Preview: assets/images/tema/<img>.webp (self-hosted; CDN fallback,
    lalu placeholder bermerek bila CDN belum punya file-nya).
    Live demo: https://demo.invee.net/?template=<demo>
@@ -21,7 +21,7 @@ const TT_CATEGORIES = [
   { key: 'keluarga', label: 'Acara Keluarga', title: 'Acara Keluarga' },
 ];
 
-/* price: 80000 = Basic · 120000 = Premium */
+/* price: 80000 = Basic · 120000 = Premium · 250000 = Wedding Game paket khusus */
 const TT_THEMES = [
   /* ── Floral ── */
   { cat:'floral', name:'Floral 12', img:'floral-12', demo:'floral-12', price:120000, premium:true },
@@ -90,11 +90,11 @@ const TT_THEMES = [
   { cat:'elegan', name:'Islamic 1', img:'islamic-1', demo:'islamic-1', price:80000, premium:false },
   { cat:'elegan', name:'Overlay Shadow 1', img:'overlay-shadow-1', demo:'overlay-shadow-1', price:80000, premium:false },
   /* ── Parallax & Game ── */
-  { cat:'parallax', name:'Wedding Game 5', img:'wedding-game-5', demo:'wedding-game-5', price:120000, premium:true },
-  { cat:'parallax', name:'Wedding Game 4', img:'wedding-game-4', demo:'wedding-game-4', price:120000, premium:true },
-  { cat:'parallax', name:'Wedding Game 3', img:'wedding-game-3', demo:'wedding-game-3', price:120000, premium:true },
-  { cat:'parallax', name:'Wedding Game 2', img:'wedding-game-2', demo:'wedding-game-2', price:120000, premium:true },
-  { cat:'parallax', name:'Wedding Game 1', img:'wedding-game-1', demo:'wedding-game-1', price:120000, premium:true },
+  { cat:'parallax', name:'Wedding Game 5', img:'wedding-game-5', demo:'wedding-game-5', price:250000, premium:true, game:true },
+  { cat:'parallax', name:'Wedding Game 4', img:'wedding-game-4', demo:'wedding-game-4', price:250000, premium:true, game:true },
+  { cat:'parallax', name:'Wedding Game 3', img:'wedding-game-3', demo:'wedding-game-3', price:250000, premium:true, game:true },
+  { cat:'parallax', name:'Wedding Game 2', img:'wedding-game-2', demo:'wedding-game-2', price:250000, premium:true, game:true },
+  { cat:'parallax', name:'Wedding Game 1', img:'wedding-game-1', demo:'wedding-game-1', price:250000, premium:true, game:true },
   { cat:'parallax', name:'Cinematic Parallax 6', img:'cinematic-parallax-6', demo:'cinematic-parallax-6', price:120000, premium:true },
   { cat:'parallax', name:'Cinematic Parallax 5', img:'cinematic-parallax-5', demo:'cinematic-parallax-5', price:120000, premium:true },
   { cat:'parallax', name:'Cinematic Parallax 4', img:'cinematic-parallax-4', demo:'cinematic-parallax-4', price:120000, premium:true },

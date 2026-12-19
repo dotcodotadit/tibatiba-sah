@@ -126,9 +126,9 @@ components:
 ## Overview
 
 **tiba-tiba sah.** — tagline resmi **"undangan digital custom"**, berjalan
-**sejak 2024**. Jasa undangan digital pernikahan dan lamaran: 112 tema (23 Basic, 89 Premium),
+**sejak 2024**. Jasa undangan digital pernikahan dan lamaran: 112 tema (23 Basic, 84 Premium, 5 Wedding Game),
 tamu tanpa batas, jadi 1×24 jam setelah data lengkap, Basic Rp80 ribu,
-Premium Rp120 ribu. Satu halaman, satu tujuan: **chat WhatsApp yang serius**.
+Premium Rp120 ribu, Wedding Game paket khusus Rp250 ribu. Satu halaman, satu tujuan: **chat WhatsApp yang serius**.
 
 Ide besarnya: **amplop yang mengecap dirinya sendiri: SAH.** Bahasa visualnya
 diambil dari benda pernikahan Indonesia sendiri — janur kuning di depan
@@ -209,12 +209,12 @@ tanpa keluar halaman. Demo dibangun HTML/CSS/JS di halaman, bukan iframe
 eksternal; amplop dan RSVP contoh interaktif di tempat tanpa mengirim data.
 Katalog menampilkan 8 tema
 unggulan dulu, lalu grid sisanya dengan tab pemisah paket (Semua 112 /
-Basic Rp80 ribu 23 / Premium Rp120 ribu 89) yang bekerja bersama filter
+Basic Rp80 ribu 23 / Premium Rp120 ribu 84 / Wedding Game Rp250 ribu 5) yang bekerja bersama filter
 kategori Bahasa Indonesia (Floral, Minimalis, Adat & Daerah, Islami &
 Elegan, Parallax & Game, Lamaran & Pernikahan, Acara Keluarga) dan tombol
 lihat semua; data tema hanya dari `js/themes-data.js`, bersumber dari akun
 Invee pemilik (tema Free 1 kredit = Basic, Premium 2 kredit = Premium;
-Wedding Game 5 kredit sementara tetap Premium, harga perlu ditinjau).
+Wedding Game 5 kredit = paket khusus Rp250 ribu, keputusan pemilik 19 Des 2026).
 Link undangan aktif 1 tahun sejak diterbitkan, bisa diperpanjang.
 
 ## Elevation & Depth
@@ -257,12 +257,13 @@ paket Premium dipisah garis putus-putus.
 - **Tab paket + filter kategori** — segmented control daun pisang
   bergaris hijau tua (Semua/Basic/Premium beserta jumlah tema) di atas
   pill filter kategori; keduanya bekerja bersama. Badge kartu selalu
-  menyebut paketnya (Basic daun pisang, Premium merah sirih, Unggulan
-  digabung di badge yang sama). Di HP filter satu baris bisa digeser
+  menyebut paketnya (Basic daun pisang, Premium merah sirih, Paket Khusus
+  Wedding Game kuning janur, Unggulan digabung di badge yang sama). Di HP filter satu baris bisa digeser
   menyamping tanpa scrollbar terlihat.
-- **Tabel harga buku tamu** — Basic Rp80 ribu vs Premium Rp120 ribu
-  berdampingan, Premium ditandai stempel kecil SAH; di ≤700px bertumpuk
-  Basic lalu Premium, perbandingan tetap jelas. Tanpa klaim "hemat" tanpa
+- **Tabel harga buku tamu** — Basic Rp80 ribu, Premium Rp120 ribu, dan
+  Wedding Game paket khusus Rp250 ribu berdampingan tiga kolom, Premium
+  ditandai stempel kecil SAH; di ≤700px bertumpuk Basic, Premium, lalu
+  Wedding Game, perbandingan tetap jelas. Tanpa klaim "hemat" tanpa
   dasar hitung.
 - **FAQ** — `details/summary` asli, pertanyaan bobot 800 minimal 44px,
   jawaban maksimal 65ch. Pertanyaan yang faktanya belum final dijawab jujur

@@ -104,11 +104,13 @@ h2{font-family:var(--display);font-size:clamp(1.9rem,4vw,2.6rem);font-weight:600
 .kartu-aksi{display:flex;gap:.6rem;margin-top:auto}
 .kartu-aksi a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;text-decoration:none;font-weight:700;padding:.6rem .4rem;border-radius:999px;border:2px solid var(--janur-tua)}
 .kartu-aksi .pesan{background:var(--janur);border-color:var(--janur);color:var(--janur-tua)}
-.tab-paket{display:flex;gap:.4rem;flex-wrap:wrap;margin:2.6rem 0 0;background:var(--daun);border:2px solid var(--janur-tua);border-radius:999px;padding:.35rem;width:fit-content;max-width:100%}
+.tab-paket{display:flex;gap:.4rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:2.6rem 0 0;background:var(--daun);border:2px solid var(--janur-tua);border-radius:999px;padding:.35rem;width:fit-content;max-width:100%}
 .tab-paket button{min-height:44px;flex:1 1 auto;border:0;background:transparent;border-radius:999px;padding:.45rem 1.1rem;font-weight:800;cursor:pointer;font-family:inherit;color:var(--janur-tua);white-space:nowrap}
 .tab-paket button.aktif{background:var(--janur-tua);color:var(--melati)}
 .badge-premium{background:var(--sirih)}
 .badge-basic{background:var(--daun);color:var(--janur-tua);border:1px solid #b9c9b9}
+.badge-game{background:var(--janur);color:var(--janur-tua)}
+.tab-paket::-webkit-scrollbar{display:none}
 .filter{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0 1.4rem}
 .filter button{min-height:44px;flex:none;border:2px solid var(--janur-tua);background:transparent;border-radius:999px;padding:.45rem 1.1rem;font-weight:700;cursor:pointer;font-family:inherit}
 .filter button.aktif{background:var(--janur-tua);color:var(--melati)}
@@ -123,9 +125,10 @@ h2{font-family:var(--display);font-size:clamp(1.9rem,4vw,2.6rem);font-weight:600
 .testi-grid figcaption img{width:48px;height:48px;border-radius:50%;object-fit:cover}
 .testi-grid figcaption span{display:block;font-weight:500;color:#666;font-size:.9rem}
 .harga{background:var(--daun)}
-.buku-tamu{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:900px;background:var(--melati);border-radius:18px;overflow:hidden;border:1px solid #cfd8cf}
+.buku-tamu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;max-width:1100px;background:var(--melati);border-radius:18px;overflow:hidden;border:1px solid #cfd8cf}
 .paket{padding:clamp(1.4rem,4vw,2.2rem);position:relative;background-image:repeating-linear-gradient(transparent,transparent 35px,rgba(23,63,53,.08) 36px)}
 .paket-utama{background-color:#fff;border-left:2px dashed #b9c9b9}
+.paket-game{border-left:2px dashed #b9c9b9}
 .paket h3{font-family:var(--display);font-size:1.5rem}
 .nominal{font-family:var(--display);font-size:clamp(2.4rem,6vw,3rem);font-weight:700;color:var(--janur-tua)}
 .nominal span{font-size:1.2rem}
