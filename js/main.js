@@ -76,7 +76,8 @@ function kartu(t,unggulan){
   var d=document.createElement("article");d.className="kartu";
   var paketNama=t.game?"Paket Khusus Wedding Game":(t.premium?"Premium":"Basic");
   var pesan="Halo Tiba-Tiba Sah, saya ingin pesan undangan tema "+t.name+" ("+paketNama+", "+rupiah(t.price)+").";
-  d.innerHTML='<img loading="lazy" alt="Preview tema '+t.name+'" src="'+TT_CONFIG.imgLocal+t.img+'.webp" onerror="this.onerror=function(){this.onerror=null;this.src=\'assets/images/tema/placeholder.webp\'};this.src=\''+TT_CONFIG.imgBase+t.img+'.jpg\'">'
+  var nomor=String(TT_THEMES.indexOf(t)+1);while(nomor.length<3)nomor='0'+nomor;
+  d.innerHTML='<span class="indeks" aria-label="Tema nomor '+nomor+' dari 112">'+nomor+'</span><img loading="lazy" alt="Preview tema '+t.name+'" src="'+TT_CONFIG.imgLocal+t.img+'.webp" onerror="this.onerror=function(){this.onerror=null;this.src=\'assets/images/tema/placeholder.webp\'};this.src=\''+TT_CONFIG.imgBase+t.img+'.jpg\'">'
     +'<div class="kartu-isi"><span class="badge'+(t.game?" badge-game":(t.premium?" badge-premium":" badge-basic"))+'">'+(unggulan?"Unggulan · ":"")+(t.game?"Paket Khusus":(t.premium?"Premium":"Basic"))+"</span>"
     +"<h3>"+t.name+"</h3><p class=\"harga-tema\">"+rupiah(t.price)+" · "+paketNama+"</p>"
     +'<div class="kartu-aksi"><a href="'+TT_CONFIG.demoBase+t.demo+'" target="_blank" rel="noopener">Live Demo</a>'

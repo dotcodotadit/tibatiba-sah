@@ -60,6 +60,10 @@ spacing:
   gutter: "clamp(1rem, 5vw, 4rem)"
   lebar-maks: 1240px
   sentuh-min: 44px
+motion:
+  cepat: 180ms
+  sedang: 520ms
+  ease-out: "cubic-bezier(.22,1,.36,1)"
 components:
   header:
     backgroundColor: "{colors.janur-tua}"
@@ -376,3 +380,6 @@ bermerek `placeholder.webp` untuk 18 tema yang file CDN-nya belum ada
 VULTR_ARCHIVE sehingga lambat/timeout di browser HP dan katalog tampil
 kosong (terverifikasi 19 Des 2026). Tema baru: tambahkan file WebP-nya
 ke folder itu, jangan andalkan CDN eksternal untuk gambar katalog.
+
+## Redesain Editorial 20 Des 2026 (cabang redesain-editorial-20261220, menunggu review pemilik)
+Konsep A editorial adat premium + navbar pill melayang dan stempel hidup (B) + harga selalu terlihat, filter instan, sticky CTA mobile (C), di `css/editorial.css`. Hero melati dominan grid asimetris Fraunces raksasa reveal per kata, garis janur menggambar, katalog indeks 001-112, satu marquee. Belum push/merge/deploy sebelum pemilik review.

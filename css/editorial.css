@@ -1,0 +1,88 @@
+/* Redesain Editorial Adat Premium (Konsep A) + navbar pill/stempel hidup (B)
+   + disiplin commerce katalog/harga/sticky CTA (C). Implementasi sendiri,
+   vanilla. Token warna/font tetap DESIGN.md. */
+:root{--garis:#D8D0BC;--gerak-cepat:180ms;--gerak-sedang:520ms;--ease-out:cubic-bezier(.22,1,.36,1)}
+body{background:var(--melati)}
+/* Navbar pill melayang (curian B) */
+.kepala{top:.7rem;margin:.7rem auto 0;width:min(calc(100% - 1.4rem),1240px);border-radius:999px;padding:.55rem .7rem .55rem 1.3rem;box-shadow:0 14px 34px rgba(23,63,53,.28)}
+.kepala nav a{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.kepala .tombol-kecil{border-radius:999px}
+/* Hero editorial: melati dominan, grid asimetris */
+.hero{background:var(--melati);color:var(--tinta);grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);align-items:start;padding-top:clamp(2.6rem,6vw,5rem)}
+.edisi{display:flex;justify-content:space-between;gap:1rem;border-top:2px solid var(--tinta);border-bottom:1px solid var(--garis);padding:.55rem 0;margin-bottom:clamp(1.6rem,4vw,3rem);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(3.1rem,7.2vw,6.4rem);line-height:.98;letter-spacing:-.03em;max-width:10ch;font-weight:600}
+.hero h1 .kata{display:inline-block;overflow:hidden;vertical-align:bottom}
+.hero h1 .kata>span{display:inline-block;animation:naikKata var(--gerak-sedang) var(--ease-out) both}
+.hero h1 .kata:nth-child(2)>span{animation-delay:70ms}.hero h1 .kata:nth-child(3)>span{animation-delay:140ms}
+.hero h1 .kata:nth-child(4)>span{animation-delay:210ms}.hero h1 .kata:nth-child(5)>span{animation-delay:280ms}
+@keyframes naikKata{from{transform:translateY(110%)}to{transform:translateY(0)}}
+.sub{color:#3E4A42;max-width:42ch}
+.tombol-garis{color:var(--janur-tua)}
+.hero .tombol-garis{border-color:var(--janur-tua)}
+.mikro{margin-top:.7rem;font-size:.88rem;color:#5C6259}
+.bukti{color:var(--janur-tua);border-top:1px solid var(--garis);padding-top:1rem;font-variant-numeric:tabular-nums}
+.janur{top:auto;bottom:0;height:70px;opacity:1}
+.janur path{stroke-dasharray:900;stroke-dashoffset:900;animation:janurGambar 1.6s var(--ease-out) .3s forwards}
+.janur path:first-child{stroke:var(--janur)}
+.janur path:last-child{stroke:var(--janur-tua);opacity:.35}
+@keyframes janurGambar{to{stroke-dashoffset:0}}
+.amplop{transform:rotate(1.4deg);border:1px solid var(--garis);border-radius:6px;box-shadow:18px 24px 0 rgba(23,63,53,.14)}
+.hero .stempel{left:-14px;right:auto;top:64px;z-index:3;animation:cap .5s .55s cubic-bezier(.2,1.6,.4,1) both,stempelHidup 5s ease-in-out 1.4s infinite}
+@keyframes stempelHidup{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(-8deg) scale(1.04)}}
+/* Marquee satu strip (curian B secukupnya) */
+.marquee{background:var(--janur-tua);color:var(--melati);overflow:hidden;padding:.8rem 0;border-block:2px solid var(--janur)}
+.marquee-track{display:flex;gap:2.6rem;width:max-content;animation:marqueeJalan 28s linear infinite;font-family:var(--display);font-size:1.15rem;white-space:nowrap}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee b{color:var(--janur);font-weight:600}
+@keyframes marqueeJalan{to{transform:translateX(-50%)}}
+/* Section editorial */
+section{border-top:1px solid var(--garis)}
+h2{font-size:clamp(2.2rem,4.6vw,3.6rem);letter-spacing:-.02em;line-height:1.05;max-width:16ch}
+.nomor-bab{font-family:var(--display);font-size:1rem;color:var(--sirih);font-weight:700;letter-spacing:.2em}
+.langkah{background:var(--melati)}
+.langkah li{border-top:2px solid var(--tinta)}
+.langkah li::before{font-size:3.2rem;color:transparent;-webkit-text-stroke:1.5px var(--janur-tua)}
+/* Katalog indeks 001-112, harga selalu terlihat (C) */
+.katalog{background:#fff}
+.kartu{border-radius:4px;border-color:var(--garis);position:relative;transition:transform var(--gerak-cepat) var(--ease-out),box-shadow var(--gerak-cepat)}
+.kartu:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(23,63,53,.14)}
+.kartu .indeks{position:absolute;top:.6rem;left:.6rem;z-index:2;background:var(--melati);border:1px solid var(--tinta);color:var(--tinta);font-size:.72rem;font-weight:800;letter-spacing:.12em;padding:.2rem .5rem;font-variant-numeric:tabular-nums}
+.kartu h3{font-family:var(--display);font-size:1.18rem;font-weight:600}
+.harga-tema{font-variant-numeric:tabular-nums;font-size:1.02rem}
+.badge{border-radius:2px;letter-spacing:.08em;text-transform:uppercase}
+.kartu-aksi a{border-radius:4px}
+.tab-paket{border-radius:4px;background:var(--melati)}
+.tab-paket button{border-radius:2px}
+.filter button{border-radius:2px}
+.fitur{border-top:0}
+.testi-grid figure{border-radius:4px;border-top:3px solid var(--janur-tua)}
+.testi-grid blockquote{font-family:var(--display);font-size:1.22rem;line-height:1.45}
+.harga{background:var(--daun)}
+.buku-tamu{border-radius:4px}
+.nominal{font-variant-numeric:tabular-nums}
+.penutup{border-top:0}
+footer{border-top:2px solid var(--tinta)}
+/* Sticky CTA mobile (C) */
+.bar-bawah{display:none}
+@media (max-width:1100px){.hero h1{font-size:clamp(2.9rem,6vw,4.8rem)}}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.amplop{transform:rotate(.8deg)}}
+@media (max-width:700px){
+  .wa-melayang{display:none}
+  .bar-bawah{display:grid;grid-template-columns:1fr 1.2fr;gap:.6rem;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(251,247,238,.96);border-top:1px solid var(--garis);padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom))}
+  .bar-bawah a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:4px;font-weight:800;text-decoration:none;border:2px solid var(--janur-tua);color:var(--janur-tua)}
+  .bar-bawah .bar-wa{background:var(--janur);border-color:var(--janur)}
+  body{padding-bottom:76px}
+}
+@media (max-width:560px){
+  .kepala{width:calc(100% - 1rem);padding-left:1rem}
+  .hero h1{font-size:clamp(2.7rem,13vw,3.6rem)}
+  .edisi{font-size:.68rem}
+  .marquee-track{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero h1 .kata>span,.janur path,.hero .stempel,.marquee-track{animation:none}
+  .janur path{stroke-dashoffset:0}
+  .kartu{transition:none}
+}
+
+html{scroll-padding-top:112px}
